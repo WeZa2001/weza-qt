@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEZA QT - كواليتي الموظفين (SPX5)</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: bold;
+      color: #38bdf8;
+      line-height: 1.15;
+    }
+    .muted {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #1e3a2f;
+      color: #4ade80;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .search-field {
+      flex: 1;
+      min-width: 240px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      outline: none;
+    }
+    input:focus { border-color: #38bdf8; }
+    button {
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .table-wrap {
+      overflow-x: auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid #334155;
+      font-size: 14px;
+    }
+    th { background: #0f172a; color: #38bdf8; }
+    .empty { text-align: center; padding: 22px; color: #94a3b8; }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #22c55e;
+      min-height: 18px;
+    }
+    small { display:block; color:#94a3b8; font-weight:normal; font-size:11px; margin-top:2px; }
+    .n0 { color:#64748b; }
+    .n1 { color:#fbbf24; font-weight:bold; }
+    td.tot { font-weight:bold; color:#f87171; }
+    td.tot.n0 { color:#4ade80; }
+    tbody tr:nth-child(even) { background:#172033; }
+    .alert { margin-top:12px; padding:12px 14px; border-radius:10px; background:#450a0a; border:1px solid #ef4444; color:#fecaca; font-weight:bold; font-size:14px; display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap; }
+    .alert[hidden] { display:none; }
+    .alert button { background:#ef4444; color:#fff; padding:8px 14px; }
+    @media (max-width:600px) { body { padding:12px; } th, td { padding:10px 8px; font-size:13px; } table { min-width:620px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card top">
+      <div class="brand-wrap">
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="WEZA QT Logo">
+          <defs>
+            <linearGradient id="wezaGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#22c55e" />
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="58" height="58" rx="16" fill="#0f172a" stroke="url(#wezaGrad)" stroke-width="2.5" />
+          <path d="M21 44C15.5 44 12 40.5 12 36C12 32.3 15 29.8 18.8 29.8C21.5 29.8 23.4 27.9 23.4 25.1V17.5C23.4 14.2 26 11.5 29.3 11.5C32.2 11.5 34.5 13.4 35.1 16.1L40.5 17.3L35.4 19.6C35.1 21.8 33.4 23.5 31.2 23.9V31.5C31.2 38.4 26.7 44 21 44Z" fill="#f8fafc" />
+          <circle cx="29.5" cy="15.2" r="1.4" fill="#0f172a" />
+          <circle cx="43.5" cy="40.5" r="11.5" fill="#0284c7" stroke="#38bdf8" stroke-width="2" />
+          <path d="M38.8 40.8L42 44L48.5 37.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <div class="brand">WEZA QT</div>
+          <div class="muted">استعلام الكواليتي بالـ Login — SPX5 (Pick)</div>
+        </div>
+      </div>
+
+      <div class="meta-right">
+        <div class="live-badge" id="liveBadge">
+          <span class="live-dot"></span>
+          <span id="syncStatus">تحديث تلقائي كل 20 ثانية</span>
+          <span id="lastSyncText" style="color:#86efac;font-weight:normal;"></span>
+        </div>
+        <div class="muted" id="clockBox">--:--:--</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="search-row">
+        <div class="search-field">
+          <label for="loginInput">Login الموظف (User)</label>
+          <input type="text" id="loginInput" placeholder="مثال: msherifs" autocomplete="off" />
+        </div>
+        <button type="button" class="btn-primary" id="searchBtn">عرض الكواليتي</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="alert" id="alertBox" hidden></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Damage</th>
+            <th>Short</th>
+            <th>Reject</th>
+            <th>Error Indicator</th>
+            <th>Wrong Asin</th>
+            <th>Total Defects</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="7" class="empty">اكتب الـ Login واضغط "عرض الكواليتي" لعرض كواليتي آخر شيفتين.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const DB = "https://super-weza-default-rtdb.europe-west1.firebasedatabase.app"; // ← نفس رابط السكربت
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const norm = (v) => String(v || "").replace(/\s+/g, "").toLowerCase().replace(/[.#$\[\]\/]/g, "_");
+    const NM = { d: "Damage", s: "Short", r: "Reject", e: "Error Indicator", w: "Wrong Asin" };
+    const SH = { A: "صباحي", B: "مسائي" };
+    const p2 = (n) => String(n).padStart(2, "0");
+    const ymd = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    let current = { login: "", rows: [] }, lastF = null;
+
+    function shifts() {
+      const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
+      const h = d.getHours() + d.getMinutes() / 60, night = !(h >= 8 && h < 18);
+      if (night && h < 8) d.setDate(d.getDate() - 1);
+      const y = new Date(d); y.setDate(y.getDate() - 1);
+      return night ? [[ymd(d), "B"], [ymd(d), "A"]] : [[ymd(d), "A"], [ymd(y), "B"]];
+    }
+    const setStatus = (m) => { $("statusMsg").textContent = m; };
+    const getSeen = (l) => { try { return JSON.parse(localStorage.getItem("weza_seen_" + l) || "{}"); } catch { return {}; } };
+    const setSeen = (l, o) => { try { localStorage.setItem("weza_seen_" + l, JSON.stringify(o)); } catch {} };
+
+    function updateClock() { $("clockBox").textContent = new Date().toLocaleTimeString("ar-EG"); }
+
+    function render(login, rows) {
+      const tb = $("tbody"), seen = getSeen(login), first = localStorage.getItem("weza_seen_" + login) === null;
+      const zero = { d: 0, s: 0, r: 0, e: 0, w: 0, f: 0 };
+      let changed = false, news = [], latest = 0;
+      rows.forEach(({ date, sh, v }) => {
+        const k = date + "_" + sh;
+        latest = Math.max(latest, v.t || 0);
+        if (!seen[k]) { seen[k] = first ? v : zero; changed = true; }
+        Object.keys(NM).forEach((f) => {
+          const diff = (v[f] || 0) - (seen[k][f] || 0);
+          if (diff > 0) news.push(`${NM[f]} +${diff}`);
+        });
+      });
+      if (changed) setSeen(login, seen);
+      const box = $("alertBox");
+      if (news.length) {
+        box.hidden = false;
+        box.innerHTML = `<span>🔴 جديد منذ آخر زيارة: ${esc(news.join(" • "))}</span><button type="button" id="ackBtn">تمام، شفت</button>`;
+        $("ackBtn").onclick = () => {
+          const o = {}; current.rows.forEach(({ date, sh, v }) => (o[date + "_" + sh] = v));
+          setSeen(current.login, o); box.hidden = true;
+        };
+      } else box.hidden = true;
+
+      const n = (x) => `<td class="${x > 0 ? "n1" : "n0"}">${Number(x || 0)}</td>`;
+      tb.innerHTML = rows.map(({ date, sh, v }) => `
+        <tr>
+          <td>${esc(login)}<small>${SH[sh]} • ${esc(date.slice(5))}</small></td>
+          ${n(v.d)}${n(v.s)}${n(v.r)}${n(v.e)}${n(v.w)}
+          <td class="tot ${v.f > 0 ? "n1" : "n0"}">${Number(v.f || 0)}</td>
+        </tr>`).join("");
+      if (latest) $("lastSyncText").textContent = "• آخر بيانات " + new Date(latest).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    async function load(silent) {
+      const raw = $("loginInput").value.trim(), login = norm(raw);
+      if (!login) { if (!silent) setStatus("من فضلك اكتب Login الموظف أولاً."); return; }
+      if (DB.includes("YOUR-PROJECT")) { setStatus("لم يتم ضبط رابط Firebase بعد."); return; }
+      try {
+        localStorage.setItem("weza_login", raw);
+        const res = await Promise.all(shifts().map(([date, sh]) =>
+          fetch(`${DB}/q/${date}_${sh}/${encodeURIComponent(login)}.json`)
+            .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then((v) => v && { date, sh, v })));
+        const rows = res.filter(Boolean);
+        if (current.login !== login) lastF = null;
+        current = { login, rows };
+        setStatus("");
+        if (!rows.length) {
+          $("alertBox").hidden = true;
+          $("tbody").innerHTML = `<tr><td colspan="7" class="empty">لا توجد بيانات للـ Login "${esc(raw)}" في آخر شيفتين.</td></tr>`;
+          return;
+        }
+        const f = rows.reduce((a, r) => a + (r.v.f || 0), 0);
+        if (silent && lastF !== null && f > lastF && navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        lastF = f;
+        render(login, rows);
+      } catch (e) {
+        setStatus("تعذر الاتصال بالبيانات، هتتعاد المحاولة تلقائياً.");
+      }
+    }
+
+    $("searchBtn").addEventListener("click", () => load(false));
+    $("loginInput").addEventListener("keydown", (e) => { if (e.key === "Enter") load(false); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(true); });
+    updateClock(); setInterval(updateClock, 1000);
+    setInterval(() => { if (!document.hidden) load(true); }, 20000);
+    try { const l = localStorage.getItem("weza_login"); if (l) { $("loginInput").value = l; load(true); } } catch {}
+  </script>
+</body>
+</html>
