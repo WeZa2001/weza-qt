@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WEZA QT - كواليتي الموظفين (SPX5)</title>
+  <title>Super Weza - كواليتي الموظفين (SPX5)</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body {
@@ -148,27 +148,40 @@
     .alert[hidden] { display:none; }
     .alert button { background:#ef4444; color:#fff; padding:8px 14px; }
     @media (max-width:600px) { body { padding:12px; } th, td { padding:10px 8px; font-size:13px; } table { min-width:620px; } }
+      .rz-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .rz-title { font-size:20px; font-weight:bold; color:#f87171; }
+    .rz-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .rz-box { background:#0f172a; border:1px solid #7f1d1d; border-radius:12px; overflow:hidden; }
+    .rz-box h3 { margin:0; padding:10px 14px; font-size:14px; color:#fca5a5; background:#450a0a; }
+    table.rz, #resTable { min-width:0; }
+    .rz td, .rz th { padding:9px 10px; font-size:13px; }
+    .rz td:first-child, .rz th:first-child { width:34px; text-align:center; color:#94a3b8; }
+    .rz td:last-child { text-align:center; font-weight:bold; color:#f87171; }
+    #resTable td.lab { font-weight:bold; color:#cbd5e1; }
+    #resTable td:not(.lab), #resTable th:not(:first-child) { text-align:center; }
+    .trt td { border-top:2px solid #475569; font-weight:bold; }
+    .trt td.n1 { color:#f87171; } .trt td.n0 { color:#4ade80; }
+    @media (max-width:700px) { .rz-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card top">
       <div class="brand-wrap">
-        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="WEZA QT Logo">
-          <defs>
-            <linearGradient id="wezaGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="100%" stop-color="#22c55e" />
-            </linearGradient>
-          </defs>
-          <rect x="3" y="3" width="58" height="58" rx="16" fill="#0f172a" stroke="url(#wezaGrad)" stroke-width="2.5" />
-          <path d="M21 44C15.5 44 12 40.5 12 36C12 32.3 15 29.8 18.8 29.8C21.5 29.8 23.4 27.9 23.4 25.1V17.5C23.4 14.2 26 11.5 29.3 11.5C32.2 11.5 34.5 13.4 35.1 16.1L40.5 17.3L35.4 19.6C35.1 21.8 33.4 23.5 31.2 23.9V31.5C31.2 38.4 26.7 44 21 44Z" fill="#f8fafc" />
-          <circle cx="29.5" cy="15.2" r="1.4" fill="#0f172a" />
-          <circle cx="43.5" cy="40.5" r="11.5" fill="#0284c7" stroke="#38bdf8" stroke-width="2" />
-          <path d="M38.8 40.8L42 44L48.5 37.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Super Weza Logo">
+          <defs><linearGradient id="wezaGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>
+          <rect x="3" y="3" width="58" height="58" rx="16" fill="#0f172a" stroke="url(#wezaGrad)" stroke-width="2.5"/>
+          <path d="M12 41L6 35L16 38Z" fill="#e2e8f0"/>
+          <ellipse cx="28" cy="43" rx="17" ry="10" fill="#f8fafc"/>
+          <path d="M21 43C26 37 36 39 41 45C33 49 25 49 21 43Z" fill="#cbd5e1"/>
+          <path d="M37 39C47 37 39 25 44 18" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="45" cy="15" r="6" fill="#f8fafc"/>
+          <path d="M50 13L58 16.5L50 19Z" fill="#f59e0b"/>
+          <circle cx="46.5" cy="13.5" r="1.4" fill="#0f172a"/>
+          <path d="M25 52V57M32 52V57" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
         <div>
-          <div class="brand">WEZA QT</div>
+          <div class="brand">Super Weza</div>
           <div class="muted">استعلام الكواليتي بالـ Login — SPX5 (Pick)</div>
         </div>
       </div>
@@ -195,23 +208,22 @@
       <div class="alert" id="alertBox" hidden></div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>User</th>
-            <th>Damage</th>
-            <th>Short</th>
-            <th>Reject</th>
-            <th>Error Indicator</th>
-            <th>Wrong Asin</th>
-            <th>Total Defects</th>
-          </tr>
-        </thead>
-        <tbody id="tbody">
-          <tr><td colspan="7" class="empty">اكتب الـ Login واضغط "عرض الكواليتي" لعرض كواليتي آخر شيفتين.</td></tr>
-        </tbody>
-      </table>
+    <div class="card" id="redZone">
+      <div class="rz-head"><div class="rz-title">🔴 The Red Zone</div><div class="muted" id="rzMeta"></div></div>
+      <div class="rz-grid">
+        <div class="rz-box">
+          <h3>Wrong Asin — أعلى 7</h3>
+          <table class="rz"><thead><tr><th>#</th><th>User</th><th>العدد</th></tr></thead><tbody id="rzW"><tr><td colspan="3" class="empty">جارٍ التحميل...</td></tr></tbody></table>
+        </div>
+        <div class="rz-box">
+          <h3>Error Indicator — أعلى 7</h3>
+          <table class="rz"><thead><tr><th>#</th><th>User</th><th>العدد</th></tr></thead><tbody id="rzE"><tr><td colspan="3" class="empty">جارٍ التحميل...</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="resWrap" hidden>
+      <table id="resTable"><thead id="rhead"></thead><tbody id="tbody"></tbody></table>
     </div>
   </div>
 
@@ -264,12 +276,10 @@
       } else box.hidden = true;
 
       const n = (x) => `<td class="${x > 0 ? "n1" : "n0"}">${Number(x || 0)}</td>`;
-      tb.innerHTML = rows.map(({ date, sh, v }) => `
-        <tr>
-          <td>${esc(login)}<small>${SH[sh]} • ${esc(date.slice(5))}</small></td>
-          ${n(v.d)}${n(v.s)}${n(v.r)}${n(v.e)}${n(v.w)}
-          <td class="tot ${v.f > 0 ? "n1" : "n0"}">${Number(v.f || 0)}</td>
-        </tr>`).join("");
+      $("rhead").innerHTML = `<tr><th>${esc(login)}</th>${rows.map(({ date, sh }) => `<th>${SH[sh]}<small>${esc(date.slice(5))}</small></th>`).join("")}</tr>`;
+      const L = [["Damage", "d"], ["Short", "s"], ["Reject", "r"], ["Error Indicator", "e"], ["Wrong Asin", "w"], ["Total Defects", "f"]];
+      tb.innerHTML = L.map(([name, k]) => `<tr class="${k === "f" ? "trt" : ""}"><td class="lab">${name}</td>${rows.map(({ v }) => n(v[k])).join("")}</tr>`).join("");
+      $("resWrap").hidden = false; $("redZone").hidden = true;
       if (latest) $("lastSyncText").textContent = "• آخر بيانات " + new Date(latest).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
     }
 
@@ -289,7 +299,7 @@
         setStatus("");
         if (!rows.length) {
           $("alertBox").hidden = true;
-          $("tbody").innerHTML = `<tr><td colspan="7" class="empty">لا توجد بيانات للـ Login "${esc(raw)}" في آخر شيفتين.</td></tr>`;
+          $("rhead").innerHTML = ""; $("resWrap").hidden = false; $("redZone").hidden = true; $("tbody").innerHTML = `<tr><td colspan="1" class="empty">لا توجد بيانات للـ Login "${esc(raw)}" في آخر شيفتين.</td></tr>`;
           return;
         }
         const f = rows.reduce((a, r) => a + (r.v.f || 0), 0);
@@ -301,11 +311,35 @@
       }
     }
 
+    async function loadRZ() {
+      if (DB.includes("YOUR-PROJECT")) return;
+      const get = ([d, s]) => fetch(`${DB}/top/${d}_${s}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const fill = (id, arr) => {
+        const list = Object.values(arr || {}).slice(0, 7);
+        $(id).innerHTML = list.length
+          ? list.map((x, k) => `<tr><td>${k + 1}</td><td>${esc(x.u)}</td><td>${Number(x.n) || 0}</td></tr>`).join("")
+          : `<tr><td colspan="3" class="empty">لا توجد بيانات</td></tr>`;
+      };
+      const sh = shifts();
+      let i = 0, doc = await get(sh[0]);
+      if (!doc) { i = 1; doc = await get(sh[1]); }
+      if (!doc) { fill("rzW"); fill("rzE"); $("rzMeta").textContent = "لسه مفيش بيانات للشيفت الحالي"; return; }
+      fill("rzW", doc.w); fill("rzE", doc.e);
+      $("rzMeta").textContent = (i ? "الشيفت السابق" : "الشيفت الحالي") + " (" + SH[sh[i][1]] + ") • آخر تحديث " + new Date(doc.t).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    }
+
     $("searchBtn").addEventListener("click", () => load(false));
+    $("loginInput").addEventListener("input", () => {
+      if ($("loginInput").value.trim()) return;
+      current = { login: "", rows: [] }; lastF = null;
+      $("resWrap").hidden = true; $("alertBox").hidden = true; $("redZone").hidden = false; setStatus("");
+      try { localStorage.removeItem("weza_login"); } catch {}
+    });
     $("loginInput").addEventListener("keydown", (e) => { if (e.key === "Enter") load(false); });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(true); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { load(true); loadRZ(); } });
     updateClock(); setInterval(updateClock, 1000);
-    setInterval(() => { if (!document.hidden) load(true); }, 20000);
+    setInterval(() => { if (!document.hidden) { load(true); loadRZ(); } }, 20000);
+    loadRZ();
     try { const l = localStorage.getItem("weza_login"); if (l) { $("loginInput").value = l; load(true); } } catch {}
   </script>
 </body>
